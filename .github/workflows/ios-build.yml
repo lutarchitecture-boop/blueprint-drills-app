@@ -76,6 +76,12 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>${{ secrets.IOS_TEAM_ID }}</string>
             <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.blueprintdrills.ppceprep</key>
+              <string>Coffee Agent AppStore</string>
+            </dict>
           </dict>
           </plist>
           EOF
