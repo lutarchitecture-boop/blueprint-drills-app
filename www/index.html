@@ -448,7 +448,7 @@
   .setup-sub{
     font-size:13px;
     color:var(--ink-dim);
-    margin:-10px 0 0;
+    margin:4px 0 0;
     line-height:1.4;
   }
   .setup-group{ display:flex; flex-direction:column; gap:9px; }
@@ -713,6 +713,59 @@
     margin-top:6px;
   }
 
+  /* ---- Pro lock + paywall ---- */
+  .pill-right{ display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  .pro-badge{
+    display:none;
+    align-items:center;
+    gap:4px;
+    font-family:'Space Mono', monospace;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--accent2);
+    border:1.5px solid var(--accent2);
+    border-radius:999px;
+    padding:2px 8px;
+  }
+  .pro-badge svg{ width:10px; height:10px; }
+  body.is-free .pill-opt.pro-only .pro-badge{ display:inline-flex; }
+  .pw-lead{ font-size:14px; line-height:1.45; margin:0; color:var(--ink); }
+  .pw-list{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
+  .pw-list li{
+    background:var(--card);
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    padding:11px 13px;
+    font-size:13.5px;
+    line-height:1.4;
+  }
+  .pw-list b{ display:block; font-family:'Funnel Display', sans-serif; font-weight:700; color:var(--accent-ink); }
+  .pw-price{
+    font-family:'Fredoka', 'Funnel Display', sans-serif;
+    font-size:20px;
+    font-weight:700;
+    text-align:center;
+    margin:8px 0 0;
+    min-height:26px;
+  }
+  .pw-status{ font-size:13px; line-height:1.4; text-align:center; color:var(--ink-dim); margin:0; min-height:18px; }
+  .pw-link{
+    background:none;
+    border:none;
+    padding:10px;
+    font-family:'Funnel Display', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    color:var(--accent-ink);
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .pw-link:disabled{ opacity:0.45; cursor:default; }
+  .pw-fine{ font-size:11.5px; line-height:1.45; color:var(--ink-dim); text-align:center; margin:0; }
+  .pw-fine a{ color:var(--accent-ink); }
+
   @media (min-width: 560px){
     body{ align-items:center; }
     header, main{ width:100%; max-width:520px; }
@@ -751,8 +804,8 @@
       <span class="setup-label">Mode</span>
       <div class="pill-group" id="modeGroup">
         <button class="pill-opt" data-mode="random" type="button">All topics, randomized<span class="pill-sub" id="poolRandom"></span></button>
-        <button class="pill-opt" data-mode="paper" type="button">By paper (organized)<span class="pill-sub"></span></button>
-        <button class="pill-opt" data-mode="oral" type="button">Oral practice<span class="pill-sub" id="poolOral"></span></button>
+        <button class="pill-opt pro-only" data-mode="paper" type="button">By paper (organized)<span class="pill-right"><span class="pro-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pro</span></span></button>
+        <button class="pill-opt pro-only" data-mode="oral" type="button">Oral practice<span class="pill-right"><span class="pill-sub" id="poolOral"></span><span class="pro-badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pro</span></span></button>
       </div>
     </div>
 
@@ -848,6 +901,28 @@
       <button class="reset-btn" id="resetBtn" type="button">Reset all progress</button>
       <p class="reset-hint">Score is stored on this device only. Tap twice to confirm.</p>
     </div>
+  </div>
+</div>
+
+<div class="drawer" id="paywall" role="dialog" aria-modal="true" aria-labelledby="paywallTitle">
+  <div class="drawer-head">
+    <h2 id="paywallTitle">Coffee Agent Pro</h2>
+    <button class="icon-btn" id="closePaywall" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <p class="pw-lead">Subscribe to unlock the two focused practice modes. All topics, randomized stays free.</p>
+    <ul class="pw-list">
+      <li><b>By paper</b>Study one exam paper at a time: Paper 1, Paper 2 or Paper 3.</li>
+      <li><b>Oral practice</b><span id="pwOralCount"></span> interview prompts, each with guidance and a sample answer.</li>
+    </ul>
+    <p class="pw-price" id="pwPrice"></p>
+    <p class="pw-status" id="pwStatus" role="status"></p>
+    <button class="start-btn" id="pwSubscribe" type="button" disabled>Subscribe</button>
+    <button class="pw-link" id="pwRestore" type="button">Restore purchases</button>
+    <p class="pw-fine">Billed monthly. Renews automatically until you cancel. You can cancel any time in your <span id="pwStoreName">app store</span> subscription settings.</p>
+    <p class="pw-fine"><a id="pwTerms" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" style="display:none;">Terms of Use</a><span id="pwTermsSep" style="display:none;"> · </span><a href="https://claude.ai/artifact/MeerQapdBLDPzdvK2j9iTL" target="_blank" rel="noopener">Privacy Policy</a></p>
   </div>
 </div>
 
@@ -961,17 +1036,27 @@
     btns.forEach(function(b){ b.classList.toggle('active', matchFn(b)); });
   }
 
-  document.getElementById('modeGroup').addEventListener('click', function(e){
-    var btn = e.target.closest('.pill-opt');
-    if (!btn) return;
-    cfg.mode = btn.dataset.mode;
+  // mode is 'random', 'paper', 'oral', or null to clear the selection
+  function selectMode(mode){
+    cfg.mode = mode;
     cfg.paper = null;
-    setActivePill(document.getElementById('modeGroup'), null, function(b){ return b === btn; });
+    setActivePill(document.getElementById('modeGroup'), null, function(b){ return b.dataset.mode === mode; });
+    setActivePill(document.getElementById('paperPillGroup'), null, function(){ return false; });
     paperGroup.style.display = cfg.mode === 'paper' ? 'flex' : 'none';
     timingGroup.style.display = cfg.mode === 'oral' ? 'none' : 'flex';
     revealGroup.style.display = cfg.mode === 'oral' ? 'none' : 'flex';
     refreshSetupHint();
     refreshStartBtn();
+  }
+
+  document.getElementById('modeGroup').addEventListener('click', function(e){
+    var btn = e.target.closest('.pill-opt');
+    if (!btn) return;
+    if (!isPro && PRO_MODES[btn.dataset.mode]){
+      openPaywall(btn.dataset.mode);
+      return;
+    }
+    selectMode(btn.dataset.mode);
   });
 
   document.getElementById('paperPillGroup').addEventListener('click', function(e){
@@ -1074,6 +1159,10 @@
   }
 
   function beginSession(){
+    if (!isPro && PRO_MODES[cfg.mode]){
+      openPaywall(cfg.mode);
+      return;
+    }
     history = [];
     pos = -1;
     sessionCorrect = 0; sessionAttempted = 0;
@@ -1435,9 +1524,176 @@
     resetBtn.textContent = 'Reset all progress';
   });
 
+  // ======================================================================
+  // SUBSCRIPTION (RevenueCat, through the Capacitor native bridge)
+  // ======================================================================
+  // Public SDK keys, one per store. A platform with no key has no store:
+  // the Pro modes stay locked there and the paywall says so.
+  var RC_API_KEYS = { android: 'goog_DFLVMkDFvdsqoYgrUMmkakhxDci', ios: '' };
+  var PRO_KEY = 'coffeeAgent.pro.v1';
+  var PRO_MODES = { paper: true, oral: true };
+
+  var cap = window.Capacitor;
+  var platform = (cap && cap.getPlatform) ? cap.getPlatform() : 'web';
+  var rcKey = RC_API_KEYS[platform] || '';
+  var storeReady = false;                          // RevenueCat is configured on this device
+  var isPro = loadJSON(PRO_KEY, false) === true;   // last known state, so subscribers are not locked out while it refreshes
+  var proPackage = null;                           // the monthly package offered on the paywall
+  var pendingMode = null;                          // the locked mode that opened the paywall
+  var pwBusy = false;                              // a store call is in flight
+  var pwLoadFailed = false;
+
+  var paywall = document.getElementById('paywall');
+  var pwPrice = document.getElementById('pwPrice');
+  var pwStatus = document.getElementById('pwStatus');
+  var pwSubscribe = document.getElementById('pwSubscribe');
+  var pwRestore = document.getElementById('pwRestore');
+
+  document.getElementById('pwOralCount').textContent = ORAL.length;
+  document.getElementById('pwStoreName').textContent =
+    platform === 'ios' ? 'App Store' : platform === 'android' ? 'Google Play' : 'app store';
+  if (platform === 'ios'){
+    document.getElementById('pwTerms').style.display = '';
+    document.getElementById('pwTermsSep').style.display = '';
+  }
+
+  function rc(method, options){
+    return cap.nativePromise('Purchases', method, options || {});
+  }
+
+  function setPro(value){
+    isPro = !!value;
+    saveJSON(PRO_KEY, isPro);
+    document.body.classList.toggle('is-free', !isPro);
+    // a subscription that lapsed while a Pro mode was picked on the start screen
+    if (!isPro && PRO_MODES[cfg.mode] && setupView.style.display !== 'none') selectMode(null);
+  }
+
+  // The project has a single entitlement, so any active entitlement means Pro.
+  function applyCustomerInfo(info){
+    var active = info && info.entitlements && info.entitlements.active;
+    setPro(!!active && Object.keys(active).length > 0);
+  }
+
+  function initStore(){
+    document.body.classList.toggle('is-free', !isPro);
+    if (!cap || !cap.nativePromise || !rcKey) return;
+    rc('configure', { apiKey: rcKey }).then(function(){
+      storeReady = true;
+      cap.nativeCallback('Purchases', 'addCustomerInfoUpdateListener', {}, function(info){
+        if (info) applyCustomerInfo(info.customerInfo || info);
+      });
+      return rc('getCustomerInfo');
+    }).then(function(res){
+      applyCustomerInfo(res.customerInfo);
+    }).catch(function(){
+      // offline or the store is unreachable: keep the last known state
+    });
+  }
+
+  function renderPaywall(){
+    if (!storeReady){
+      pwPrice.textContent = '';
+      pwStatus.textContent = 'Subscriptions are not available on this device yet.';
+      pwSubscribe.textContent = 'Subscribe';
+      pwSubscribe.disabled = true;
+      pwRestore.style.display = 'none';
+      return;
+    }
+    pwRestore.style.display = '';
+    pwRestore.disabled = pwBusy;
+    if (proPackage){
+      pwPrice.textContent = proPackage.product.priceString + ' per month';
+      pwSubscribe.textContent = 'Subscribe';
+    } else {
+      pwPrice.textContent = '';
+      pwSubscribe.textContent = pwLoadFailed ? 'Try again' : 'Loading…';
+    }
+    pwSubscribe.disabled = pwBusy || (!proPackage && !pwLoadFailed);
+  }
+
+  function loadOffering(){
+    pwBusy = true;
+    pwLoadFailed = false;
+    pwStatus.textContent = '';
+    renderPaywall();
+    rc('getOfferings').then(function(offerings){
+      proPackage = (offerings && offerings.current && offerings.current.monthly) || null;
+      if (!proPackage) throw new Error('no monthly package in the current offering');
+      pwBusy = false;
+      renderPaywall();
+    }).catch(function(){
+      pwBusy = false;
+      pwLoadFailed = true;
+      pwStatus.textContent = 'Could not load the subscription. Check your connection and try again.';
+      renderPaywall();
+    });
+  }
+
+  function openPaywall(mode){
+    pendingMode = mode || null;
+    pwStatus.textContent = '';
+    renderPaywall();
+    backdrop.classList.add('show');
+    paywall.classList.add('show');
+    if (storeReady && !proPackage && !pwBusy) loadOffering();
+  }
+
+  function closePaywall(){
+    if (!paywall.classList.contains('show')) return;
+    paywall.classList.remove('show');
+    backdrop.classList.remove('show');
+    pendingMode = null;
+  }
+
+  // Pro just became active: close the paywall and pick the mode the user was after.
+  function finishUnlock(){
+    var mode = pendingMode;
+    closePaywall();
+    if (mode) selectMode(mode);
+  }
+
+  function storeCall(method, options, onDone, failText){
+    pwBusy = true;
+    pwStatus.textContent = '';
+    renderPaywall();
+    rc(method, options).then(function(res){
+      pwBusy = false;
+      applyCustomerInfo(res.customerInfo);
+      renderPaywall();
+      onDone();
+    }).catch(function(err){
+      pwBusy = false;
+      var code = err && String(err.code);
+      if (code === '1') pwStatus.textContent = '';                    // the user closed the store sheet
+      else if (code === '20') pwStatus.textContent = 'Your payment is pending. Pro unlocks as soon as it completes.';
+      else pwStatus.textContent = failText;
+      renderPaywall();
+    });
+  }
+
+  pwSubscribe.addEventListener('click', function(){
+    if (!proPackage){ loadOffering(); return; }
+    storeCall('purchasePackage', { aPackage: proPackage }, function(){
+      if (isPro) finishUnlock();
+      else pwStatus.textContent = 'The purchase went through but Pro is not active yet. Tap Restore purchases in a moment.';
+    }, 'The purchase did not go through. Please try again.');
+  });
+
+  pwRestore.addEventListener('click', function(){
+    storeCall('restorePurchases', {}, function(){
+      if (isPro) finishUnlock();
+      else pwStatus.textContent = 'No active subscription was found for this account.';
+    }, 'Could not restore purchases. Check your connection and try again.');
+  });
+
+  document.getElementById('closePaywall').addEventListener('click', closePaywall);
+  backdrop.addEventListener('click', closePaywall);
+
   // ---- boot
   function start(){
     updateHeader();
+    initStore();
     showSetup();
   }
 
